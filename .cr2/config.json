@@ -136,10 +136,12 @@
       "maxTurns": 40,
       "models": [
         {
-          "id": "gemini-4-argon",
-          "label": "Gemini 4 Argon (agy)",
+          "id": "gemini-4-carbon",
+          "label": "Gemini 4 Carbon",
           "input": 0,
           "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
           "context": 2000000,
           "maxOutput": 8192,
           "reasoning": [
@@ -148,13 +150,71 @@
             "high"
           ],
           "effort": true,
+          "images": false,
+          "tools": true
+        },
+        {
+          "id": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "context": 2000000,
+          "maxOutput": 8192,
+          "reasoning": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "effort": true,
+          "images": false,
+          "tools": true
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "label": "Gemini 4 Hydrogen",
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "context": 2000000,
+          "maxOutput": 8192,
+          "reasoning": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "effort": true,
+          "images": false,
+          "tools": true
+        },
+        {
+          "id": "gemini-4-argon",
+          "label": "Gemini 4 Argon",
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "context": 2000000,
+          "maxOutput": 8192,
+          "reasoning": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "effort": true,
+          "images": false,
           "tools": true
         },
         {
           "id": "gemini-3.8-flash",
-          "label": "Gemini 3.8 Flash (agy)",
+          "label": "Gemini 3.8 Flash",
           "input": 0,
           "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
           "context": 1000000,
           "maxOutput": 8192,
           "reasoning": [
@@ -163,13 +223,16 @@
             "high"
           ],
           "effort": true,
+          "images": false,
           "tools": true
         },
         {
           "id": "gemini-3.7-flash",
-          "label": "Gemini 3.7 Flash (agy)",
+          "label": "Gemini 3.7 Flash",
           "input": 0,
           "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
           "context": 1000000,
           "maxOutput": 8192,
           "reasoning": [
@@ -178,13 +241,16 @@
             "high"
           ],
           "effort": true,
+          "images": false,
           "tools": true
         },
         {
           "id": "gemini-3.6-flash",
-          "label": "Gemini 3.6 Flash (agy)",
+          "label": "Gemini 3.6 Flash",
           "input": 0,
           "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
           "context": 1000000,
           "maxOutput": 8192,
           "reasoning": [
@@ -193,13 +259,16 @@
             "high"
           ],
           "effort": true,
+          "images": false,
           "tools": true
         },
         {
           "id": "gemini-3.1-pro",
-          "label": "Gemini 3.1 Pro (agy)",
+          "label": "Gemini 3.1 Pro",
           "input": 0,
           "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
           "context": 2000000,
           "maxOutput": 8192,
           "reasoning": [
@@ -207,6 +276,21 @@
             "high"
           ],
           "effort": true,
+          "images": false,
+          "tools": true
+        },
+        {
+          "id": "gemini-pro-orchestrator",
+          "label": "Orchestrator",
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "context": 2000000,
+          "maxOutput": 8192,
+          "reasoning": [],
+          "effort": false,
+          "images": false,
           "tools": true
         }
       ]
@@ -300,7 +384,7 @@
   },
   "agents": {
     "direct": {
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-argon",
       "effort": "medium",
       "max_tokens": 64000,
       "workspace": "self",
@@ -323,25 +407,25 @@
     },
     "create": {
       "prompt": "create",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-argon",
       "effort": "medium",
       "max_tokens": 64000
     },
     "revise": {
       "prompt": "revise",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-argon",
       "effort": "medium",
       "max_tokens": 64000
     },
     "drift": {
       "prompt": "drift",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-argon",
       "effort": "medium",
       "max_tokens": 32000
     },
     "derive": {
       "prompt": "create",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-argon",
       "effort": "medium",
       "max_tokens": 64000
     },
@@ -353,7 +437,7 @@
     },
     "plan": {
       "prompt": "plan",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-neon",
       "effort": "medium",
       "max_tokens": 64000,
       "maxTurns": 100,
@@ -362,7 +446,7 @@
     },
     "apply": {
       "prompt": "apply",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-neon",
       "effort": "high",
       "max_tokens": 64000,
       "workspace": "self",
@@ -373,7 +457,7 @@
     },
     "archive": {
       "prompt": "archive",
-      "model": "agy:gemini-3.8-flash",
+      "model": "agy:gemini-4-argon",
       "effort": "high",
       "max_tokens": 16000
     },
@@ -386,7 +470,7 @@
       "max_tokens": 64000,
       "workspace": "self",
       "mode": "build",
-      "model": "agy:gemini-3.8-flash"
+      "model": "agy:gemini-4-argon"
     },
     "direct:ask": {
       "prompt": "direct/ask",
@@ -402,7 +486,7 @@
       "max_tokens": 64000,
       "workspace": "self",
       "mode": "build",
-      "model": "agy:gemini-4-argon"
+      "model": "agy:gemini-4-neon"
     },
     "direct:context": {
       "prompt": "direct/context",
@@ -419,7 +503,7 @@
       "workspace": "self",
       "mode": "build",
       "maxTurns": 250,
-      "model": "agy:gemini-4-argon"
+      "model": "agy:gemini-4-neon"
     },
     "publish": {
       "model": "agy:gemini-4-argon"
@@ -680,23 +764,23 @@
   "activeProvider": "agy",
   "presets": {
     "agy": {
-      "direct": "gemini-3.8-flash",
+      "direct": "gemini-4-argon",
       "refine": "gemini-3.8-flash",
       "compact": "gemini-3.8-flash",
       "create": "gemini-4-argon",
-      "revise": "gemini-3.8-flash",
-      "drift": "gemini-3.8-flash",
-      "derive": "gemini-3.8-flash",
+      "revise": "gemini-4-argon",
+      "drift": "gemini-4-argon",
+      "derive": "gemini-4-argon",
       "answer": "gemini-3.8-flash",
-      "plan": "gemini-4-argon",
-      "apply": "gemini-4-argon",
+      "plan": "gemini-4-neon",
+      "apply": "gemini-4-neon",
       "archive": "gemini-4-argon",
       "validate": "gemini-4-argon",
-      "direct:general": "gemini-3.8-flash",
+      "direct:general": "gemini-4-argon",
       "direct:ask": "gemini-3.8-flash",
-      "direct:fix": "gemini-4-argon",
+      "direct:fix": "gemini-4-neon",
       "direct:context": "gemini-4-argon",
-      "direct:distill": "gemini-4-argon",
+      "direct:distill": "gemini-4-neon",
       "publish": "gemini-4-argon"
     },
     "claude": {

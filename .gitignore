@@ -7,3 +7,34 @@
 .cr2/graph/*/
 .cr2/story/
 prompts/*/DRAFT.prompt.md
+
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# caches & local run state
+.run/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
