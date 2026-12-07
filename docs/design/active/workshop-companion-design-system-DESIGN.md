@@ -12,6 +12,9 @@ provenance:
   - run: schiele/0014
     at: 2026-12-07T15:08:26.000Z
     mode: revise
+  - run: schiele/0015
+    at: 2026-12-07T15:10:24.201Z
+    mode: revise
 ---
 
 # Workshop Companion Design System
@@ -21,7 +24,7 @@ This document establishes the shared visual identity, light-mode color tokens, t
 ## Design Philosophy & Core Invariants
 
 - **Informal Googler Training Aesthetic**: Present technical concepts with the clarity, density, and calm visual hierarchy associated with Google Cloud developer consoles and training labs—white content surfaces on a cool light-gray canvas, crisp hairline borders, generous whitespace, and restrained Google Blue accents.
-- **Unofficial Open-Source Identity**: Never include official Google or Google Cloud logos, the four-color "G" mark, trademark symbols, "Official Google Cloud" copy, or corporate legal footers. Use neutral iconography (inline SVGs) and plain workshop titles (e.g., `Progressive Context Workshop`).
+- **Unofficial Open-Source Identity**: Never include official Google or Google Cloud logos, the four-color "G" mark, trademark symbols, "Official Google Cloud" copy, or corporate legal footers. Use neutral iconography (inline SVGs), plain workshop titles (e.g., `Progressive Context Workshop`), a subtle `Unofficial Workshop` header pill, and a compact open-source notice in the sidebar footer.
 - **Light Mode Only**: All views render exclusively in the light theme (`#f8f9fa` canvas and `#ffffff` cards). Do not introduce dark-mode toggles, theme switchers, or dark-variant token overrides.
 - **Tool-Agnostic Workshop Copy**: Following `WF-1` and `WF-2`, UI chrome, badges, and empty states use Progressive Context Architecture terminology and never display CR2 or conformance-skill branding.
 - **Utility-First Tailwind CSS v4**: Express all layout, spacing, color, and state styling using Tailwind CSS v4 utilities (`app/globals.css`) and the shared token palette below rather than custom CSS frameworks or component libraries.
@@ -55,7 +58,7 @@ All surfaces, text, borders, and semantic indicators draw from this light-mode p
 
 ## Typography Scale & Hierarchy
 
-- **UI Font Stack**: Inherit the system sans-serif stack configured in `app/globals.css` (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`) with `antialiased` rendering on `<body>`.
+- **UI Font Stack**: Inherit the zero-network system sans-serif stack configured in `app/globals.css` (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`) with `antialiased` rendering on `<body>` for instant, offline-friendly classroom rendering.
 - **Monospace Font Stack**: Use Tailwind `font-mono` (`ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`) for file paths, YAML frontmatter keys, rule IDs, CLI commands, and code snippets.
 
 | Element | Tailwind Classes | Usage |
@@ -71,7 +74,7 @@ All surfaces, text, borders, and semantic indicators draw from this light-mode p
 ## Spacing, Layout Grid & Elevation
 
 - **Application Shell (`WF-8`)**: Full-viewport light shell (`flex h-screen flex-col overflow-hidden bg-[#f8f9fa] text-[#202124]`) composed of:
-  - **Top Header Bar**: Fixed `h-12` (`48px`), full-width `bg-white`, `border-b border-[#dadce0]`, `px-4`, `shadow-xs`. Contains the sidebar toggle button, unofficial workshop title/breadcrumb, and optional lightweight status context (no authentication controls).
+  - **Top Header Bar**: Fixed `h-12` (`48px`), full-width `bg-white`, `border-b border-[#dadce0]`, `px-4`, `shadow-xs`. Contains the sidebar toggle button, unofficial workshop title/breadcrumb, a subtle `Unofficial Workshop` badge pill, and optional lightweight status context (no corporate attribution badges or authentication controls).
   - **Collapsible Left Sidebar**: `bg-white`, `border-r border-[#dadce0]`, smooth width transition (`transition-all duration-200`) between `w-64` (`256px` expanded) and `w-16` (`64px` icon-only collapsed). Navigation items stack with `space-y-1 px-2` and a compact footer notice separated by `border-t border-[#dadce0]`.
   - **Scrollable Main Content Area**: `flex-1 overflow-y-auto p-6`, containing a centered content column (`mx-auto max-w-5xl space-y-6`) so content stays readable on wide monitors and classroom projectors.
 - **Grid & Rhythm**:
@@ -123,5 +126,4 @@ All surfaces, text, borders, and semantic indicators draw from this light-mode p
 
 ## Open Questions
 
-- **Typography loading (system font stack vs. Google Fonts).** Should the application keep the zero-network system sans-serif stack currently in `app/globals.css`, or load `Roboto` / `Roboto Mono` via `next/font/google`? Recommended: Keep the system sans-serif and system monospace stacks, because zero external font requests guarantee instant, offline-friendly classroom rendering while still using `Roboto` natively on ChromeOS and Linux devices.
-- **Unofficial header badge and attribution placement.** Should the top header bar display a subtle unofficial badge (such as `Unofficial Workshop` or `Community Lab`) alongside the application title, or omit any attribution badge in the header and place the open-source disclaimer only in the sidebar footer? Recommended: Use a neutral inline SVG icon (no `G` mark) with a subtle `Unofficial Workshop` pill in the header and a one-line open-source notice in the sidebar footer, because it immediately communicates the informal Googler-built training context without implying official Google Cloud endorsement.
+None.
