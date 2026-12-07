@@ -15,6 +15,9 @@ provenance:
   - run: schiele/0017
     at: 2026-12-07T15:33:25.489Z
     mode: revise
+  - run: schiele/0019
+    at: 2026-12-07T15:39:51.836Z
+    mode: revise
 ---
 
 # Workshop foundation
@@ -25,7 +28,7 @@ provenance:
 
 ### Tool-agnostic portability and frontmatter
 
-**WF-1. Zero CR2 and conformance-skill dependency for students.** Every student workflow in `context-workshop`—cloning the repository, inspecting context documents in an IDE, generating or executing implementation plans, and verifying builds—runs using only a standard IDE, Git, Node.js (`npm`), a local web browser, and Google Antigravity, without requiring CR2 or `.agents/skills/cr2-conformance` (`SKILL.md` or `check.mjs`).
+**WF-1. Zero CR2 and conformance-skill dependency for students.** Every student workflow in `context-workshop`—cloning the repository, inspecting context documents in an IDE, generating or executing implementation plans, and verifying builds—runs using only a standard IDE, Git, Node.js (`npm`), a local web browser, and Google Antigravity, without requiring CR2 or `.agents/skills/cr2-conformance` (`SKILL.md` or `check.mjs`). Any `.agents/skills/cr2-conformance/` skill or authoring state used during development is retained locally for repository conformance checks and cleansed via an out-of-band export pipeline before publishing student starter branches.
 
 Requiring an authoring sidecar or custom validation scripts introduces setup friction and environment-specific failures that detract from a three-hour hands-on class focused on progressive-disclosure specifications and plan-driven execution.
 
@@ -60,21 +63,28 @@ Capturing settled architectural trade-offs as `historical` decisions teaches stu
 
 ### Self-referential starter shell and typed seams
 
-**WF-8. Self-referential Workshop Companion starter shell and syllabus navigation slots.** `app/layout.tsx`, `app/page.tsx`, and starter UI components in `app/components/` render a clean **Progressive Context Workshop** slide-replacing presentation and lab console shell using the Google Cloud-inspired light palette, providing header branding, collapsible sidebar navigation, a starter workshop overview, and dedicated navigation slots for the three interactive syllabus views—without authentication toggles or hardcoded sample document counters:
+**WF-8. Self-referential Workshop Companion starter shell and syllabus navigation slots.** `app/layout.tsx`, `app/page.tsx`, and starter UI components in `app/components/` render a clean **Progressive Context Workshop** slide-replacing presentation and lab console shell using the Google Cloud-inspired light palette, providing header branding, collapsible sidebar navigation, a starter workshop overview, and dedicated navigation slots for the three interactive syllabus views—without authentication toggles or hardcoded sample document counters. Unbuilt syllabus tabs remain visible in the navigation sidebar and clickable; selecting an unbuilt tab displays its preview layout in a ghosted-out (dimmed, non-functional) state indicating the upcoming lab's scope and pointing to its corresponding specification and plan:
 - **View 1 — `Harness & Tooling Explorer`:** Interactive Google Antigravity runtime mode switcher, MCP tool drawer, reasoning-versus-execution model selector, and empty-prompt visualizer.
 - **View 2 — `Spec Tree & Knowledge Canvas`:** Interactive node-based spec graph, progressive citation visualizer, and live in-spec-versus-MCP URI boundary resolver.
 - **View 3 — `Plan Runner & Diff-Gate Studio`:** Step-by-step atomic plan execution visualizer, side-by-side diff inspector, and live compilation verification check.
 
-Completing the three bounded labs brings the student's local `http://localhost:3000` application to match the interactive presentation environment demonstrated on screen by the instructor, turning each chapter's harness, spec-tree, and plan-execution concepts into immediate visual feedback on a distraction-free baseline.
+Completing the three bounded labs brings the student's local `http://localhost:3000` application to match the interactive presentation environment demonstrated on screen by the instructor, turning each chapter's harness, spec-tree, and plan-execution concepts into immediate visual feedback on a distraction-free baseline while ghosted tabs orient students to the full workshop journey.
 
 **WF-9. Pre-established typed seams, progressive lab plan split, and three-hour runtime budget.** Shared TypeScript interfaces and deterministic curriculum data modules in `lib/` (implementing `docs/knowledge/workshop-curriculum-KNOWLEDGE.md` and `docs/context/SCHEMA.md`) and view-scoped component seam directories in `app/components/` for `Harness & Tooling Explorer`, `Spec Tree & Knowledge Canvas`, and `Plan Runner & Diff-Gate Studio` exist on disk in the starter state and compile with zero errors under `npm run typecheck` and `npm run build`. Labs 1 and 2 supply pre-baked `Plans` that scaffold `Harness & Tooling Explorer` and `Spec Tree & Knowledge Canvas`, whereas Lab 3 requires students to prompt Google Antigravity to generate and execute their own `Plan` from the thin `Spec` for `Plan Runner & Diff-Gate Studio`, bounding all three view implementations comfortably inside a three-hour class window including live LLM execution time.
 
 Pre-supplying typed `lib/` modules and isolated `app/components/` view boundaries prevents live classroom runs from spending time scaffolding shared boilerplate while letting students observe two worked `Spec`-to-`Plan` executions before authoring and diff-gating a plan themselves.
 
+### Standalone publication guides
+
+**WF-10. Standalone HTML lab guides in `docs/publish/`.** `docs/publish/` contains standalone, self-contained HTML publication guides (`docs/publish/workshop-guide-PUB.html` and lab-specific publications, `type: publication`, `authority: descriptive`, `status: active`) providing static, browser-ready instructor and student handouts with copyable Google Antigravity prompts, step-by-step lab walk-throughs, and architectural overviews.
+
+Static HTML publications allow students to read lab guidance, copy prompts, and troubleshoot steps directly in any browser even when their local Next.js development server is stopped, recompiling, or in an unbuilt starter state.
+
 ## Settled without asking
 
-- **Resolved.** Reconciled Module 2's `Root` → `Core` → `Knowledge` → `Specs` spec-tree graph in `WF-6` with the repository-wide reading order in `WF-5` and `WF-7` by noting `Decisions` alongside the node hierarchy and keeping `Plans` in Module 3.
-- **Resolved.** Folded the settled three-chapter view progression and plan-authoring split (pre-baked `Plans` for Labs 1–2, student-generated `Plan` in Lab 3) directly into `WF-8` and `WF-9` and removed the resolved question from `Open Questions`.
+- **Resolved.** Incorporated ghosted-out preview behavior for unbuilt syllabus tabs directly into `WF-8`, allowing navigation and previewing without interactive execution until lab completion.
+- **Resolved.** Defined standalone HTML publication artifacts in `docs/publish/` under `WF-10` to provide offline browser-ready handouts.
+- **Resolved.** Clarified in `WF-1` that `.agents/skills/cr2-conformance` and authoring state remain in the authoring workspace during development and are stripped via an external downstream publishing pipeline.
 
 ## Changes needed elsewhere
 
@@ -85,9 +95,8 @@ Pre-supplying typed `lib/` modules and isolated `app/components/` view boundarie
 - **docs/context/CONVENTIONS.md.** Add `conventions` YAML frontmatter (`authority: prescriptive`, `status: active`) and document each convention with its reason across Google Cloud-inspired Tailwind v4 tokens, strict TypeScript practices, narrative `Spec Tree` progressive-disclosure citations, in-spec versus MCP URI data boundaries, and view-scoped component seams.
 - **docs/context/CONSTRAINTS.md.** Add `constraints` YAML frontmatter (`authority: prescriptive`, `status: active`), replace `Canonical CR2 Document Locations` with tool-agnostic Progressive Context Architecture folder and authority constraints, and add explicit violation checks for zero-backend and zero-CR2 boundaries.
 - **docs/context/ARCH.md.** Add `arch` YAML frontmatter (`authority: descriptive`, `status: active`, `describes: [app/**, lib/**]`), remove CR2, OAuth/Firebase Auth, and Google Cloud API seam descriptions, and document the client-side slide-replacing Workshop Companion shell, `lib/` three-module curriculum data contracts, and the component seams for `Harness & Tooling Explorer`, `Spec Tree & Knowledge Canvas`, and `Plan Runner & Diff-Gate Studio`.
+- **docs/publish/**. Create standalone HTML lab guides for the instructor and students (`docs/publish/workshop-guide-PUB.html`, `docs/publish/lab-01-PUB.html`, `docs/publish/lab-02-PUB.html`, `docs/publish/lab-03-PUB.html`) providing copyable prompts and offline lab walk-throughs.
 
 ## Open Questions
 
-- **Unbuilt syllabus tab behavior in the starter shell.** Before a student runs a given lab's `Plan`, should `app/page.tsx` show all three syllabus tabs in the sidebar and render a guided placeholder card pointing to that lab's `Spec` and `Plan`, or hide unbuilt tabs until each lab is applied? Recommended: Show all three syllabus navigation slots up front with a guided lab-readiness placeholder card, because visible slots orient students to the full workshop arc and allow each lab plan to replace an isolated view seam without repeatedly editing shared navigation state.
-- **Standalone HTML lab guides in `docs/publish/`.** Alongside the self-building Next.js Workshop Companion application, should the repository also include standalone self-contained HTML instructor and student lab guides in `docs/publish/*-PUB.html`, or keep all lab instructions inside `README.md` and the Next.js app? Recommended: Ship concise standalone HTML lab guides in `docs/publish/*-PUB.html`, because static browser-ready handouts give students copyable Antigravity prompts and step-by-step orientation even while their local Next.js app is still in its starter state or rebuilding.
-- **Packaging boundary for `.agents/skills/cr2-conformance`.** Because Google Antigravity automatically discovers workspace skills under `.agents/skills/*/SKILL.md` even when unreferenced in `AGENTS.md`, should the foundation plan delete `.agents/skills/cr2-conformance/` in this repository now, or retain it during authoring and strip `.agents/skills/` and `.cr2/` when publishing the student starter branch? Recommended: Retain `.agents/skills/cr2-conformance/` during authoring and strip `.agents/skills/` and `.cr2/` when publishing the student starter branch, because keeping the skill on the authoring branch preserves local validation while guaranteeing students clone a clean tree with zero hidden CR2 skill prompts.
+None.
