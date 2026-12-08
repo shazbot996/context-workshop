@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="doc:type" content="publication" />
+  <meta name="doc:title" content="Lab 2 Guide — Spec Tree &amp; Knowledge Canvas" />
+  <meta name="doc:authority" content="descriptive" />
+  <meta name="doc:status" content="active" />
+  <meta name="doc:describes" content="AGENTS.md, docs/context/**, docs/knowledge/workshop-curriculum-KNOWLEDGE.md, lib/**, app/components/spec-tree-canvas/**" />
+  <title>Lab 2 Guide — Spec Tree &amp; Knowledge Canvas</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --hover: #f1f3f4;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --subtle: #80868b;
+      --accent: #1a73e8;
+      --accent-hover: #1557b0;
+      --accent-tint: #e8f0fe;
+      --ok-fg: #137333;
+      --ok-bg: #e6f4ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .pill { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; }
+    .pill-neutral { background: var(--hover); color: var(--muted); }
+    .pill-info { background: var(--accent-tint); color: var(--accent); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    nav.guide-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav.guide-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+    nav.guide-nav a:hover { background: var(--hover); color: var(--text); }
+    nav.guide-nav a[aria-current="page"] { background: var(--accent-tint); color: var(--accent); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+    h1 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+    p, li { font-size: 14px; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ol, ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--hover);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .prompt-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .prompt-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    button.copy-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+    }
+    button.copy-btn:hover { background: var(--accent-hover); }
+    button.copy-btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer { text-align: center; padding: 16px 24px 32px; font-size: 12px; color: var(--subtle); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Progressive Context Workshop</span>
+      <span class="pill pill-neutral">Unofficial Workshop</span>
+    </div>
+    <nav class="guide-nav" aria-label="Offline workshop publications">
+      <a href="./workshop-guide-PUB.html">Workshop Guide</a>
+      <a href="./lab-01-PUB.html">Lab 1: Harness Explorer</a>
+      <a href="./lab-02-PUB.html" aria-current="page">Lab 2: Spec Tree Canvas</a>
+      <a href="./lab-03-PUB.html">Lab 3: Plan Runner Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="meta-strip">
+        <span class="pill pill-info">type: publication</span>
+        <span class="pill pill-neutral">authority: descriptive</span>
+        <span class="pill pill-ok">status: active</span>
+        <span class="pill pill-ok">60 Minutes &middot; Pre-Baked Plan</span>
+      </div>
+      <h1>Lab 2: The Spec Tree &amp; Progressive Disclosure</h1>
+      <p>
+        In Chapter 2, you trace how repository knowledge scales without context bloat: organizing documents into
+        <code>Root</code> &rarr; <code>Core</code> &rarr; <code>Knowledge</code> &rarr; <code>Decisions</code> &rarr;
+        <code>Specs</code>, replacing inline duplication with progressive citations, turning human storytelling or
+        dictation into crisp rules, and deciding what belongs in local Markdown contracts versus external
+        <code>mcp://</code> resource URIs.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Step-by-Step Walk-Through</h2>
+      <ol>
+        <li>
+          <strong>Inspect the Spec Tree Hierarchy on Disk:</strong> Compare <code>docs/context/CONVENTIONS.md</code>,
+          <code>docs/design/active/workshop-companion-design-system-DESIGN.md</code>, and
+          <code>docs/knowledge/workshop-curriculum-KNOWLEDGE.md</code>. Notice how each tier carries explicit YAML
+          frontmatter (<code>authority: prescriptive</code> vs. <code>descriptive</code> vs. <code>historical</code>).
+        </li>
+        <li>
+          <strong>Preview Lab 2 in the Browser:</strong> Click <strong>Spec Tree &amp; Knowledge Canvas</strong> in the
+          Workshop Companion sidebar to inspect the ghosted starter seam under
+          <code>app/components/spec-tree-canvas/</code>.
+        </li>
+        <li>
+          <strong>Examine Referential Invariants:</strong> Review <code>MODULE_2_SPEC_TREE_DATA</code> in
+          <code>lib/curriculum.ts</code>—including <code>nodes</code>, <code>citations</code>,
+          <code>authoringWorkflows</code>, and <code>persistenceBoundaries</code>.
+        </li>
+        <li>
+          <strong>Execute the Pre-Baked Plan:</strong> Run the prompt below in Google Antigravity to build the
+          interactive Spec Tree &amp; Knowledge Canvas inside its isolated component directory.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Copyable Google Antigravity Prompts</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-bar">
+          <strong>1. Trace Progressive Citations &amp; Plan Delta</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab2-prompt-1">Copy Prompt</button>
+        </div>
+        <pre id="lab2-prompt-1">Follow AGENTS.md reading order and inspect docs/specs/active/spec-tree-canvas-SPEC.md and docs/plans/active/spec-tree-canvas-PLAN.md. Explain which rules are inherited via citation from DESIGN.md and workshop-curriculum-KNOWLEDGE.md, and list the files scoped in each plan step.</pre>
+      </div>
+
+      <div class="prompt-box" style="margin-top:18px;">
+        <div class="prompt-bar">
+          <strong>2. Execute Lab 2 Pre-Baked Plan End to End</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab2-prompt-2">Copy Prompt</button>
+        </div>
+        <pre id="lab2-prompt-2">Execute all steps in docs/plans/active/spec-tree-canvas-PLAN.md in order using MODULE_2_SPEC_TREE_DATA from @/lib and light-mode tokens from docs/design/active/workshop-companion-design-system-DESIGN.md. Keep UI edits isolated to app/components/spec-tree-canvas/, flip Chapter 2 status to "ready" in lib/curriculum.ts, and verify with npm run typecheck and npm run build.</pre>
+      </div>
+      <div id="copy-status" aria-live="polite" style="font-size:12px;color:var(--ok-fg);min-height:18px;margin-top:8px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Verification Checklist</h2>
+      <ul>
+        <li>Interactive node selection highlights upstream dependencies and progressive citation token savings.</li>
+        <li>Persistence boundary resolver switches cleanly between <code>in-spec-local-truth</code> and <code>external-mcp-uri</code> scenarios with visible text labels.</li>
+        <li><code>npm run typecheck</code> and <code>npm run build</code> both exit <code>0</code>.</li>
+        <li>Header readiness pill advances to <code>2 / 3 Labs Built</code> without regressions in Lab 1.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Unofficial open-source Progressive Context Workshop &middot; <a href="./lab-03-PUB.html" style="color:var(--accent);">Continue to Lab 3 &rarr;</a>
+  </footer>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById("copy-status");
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-copy-target");
+          var target = id ? document.getElementById(id) : null;
+          if (!target) return;
+          var text = target.textContent || "";
+          var original = btn.textContent;
+          function done() {
+            btn.textContent = "Copied!";
+            if (statusEl) statusEl.textContent = "Copied Lab 2 prompt to clipboard.";
+            setTimeout(function () { btn.textContent = original; }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+          } else {
+            fallbackCopy(text);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

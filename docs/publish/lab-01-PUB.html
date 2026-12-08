@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="doc:type" content="publication" />
+  <meta name="doc:title" content="Lab 1 Guide — Harness &amp; Tooling Explorer" />
+  <meta name="doc:authority" content="descriptive" />
+  <meta name="doc:status" content="active" />
+  <meta name="doc:describes" content="AGENTS.md, docs/context/**, docs/knowledge/workshop-curriculum-KNOWLEDGE.md, lib/**, app/components/harness-explorer/**" />
+  <title>Lab 1 Guide — Harness &amp; Tooling Explorer</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --hover: #f1f3f4;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --subtle: #80868b;
+      --accent: #1a73e8;
+      --accent-hover: #1557b0;
+      --accent-tint: #e8f0fe;
+      --ok-fg: #137333;
+      --ok-bg: #e6f4ea;
+      --warn-fg: #b06000;
+      --warn-bg: #fef7e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .pill { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; }
+    .pill-neutral { background: var(--hover); color: var(--muted); }
+    .pill-info { background: var(--accent-tint); color: var(--accent); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    nav.guide-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav.guide-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+    nav.guide-nav a:hover { background: var(--hover); color: var(--text); }
+    nav.guide-nav a[aria-current="page"] { background: var(--accent-tint); color: var(--accent); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+    h1 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+    p, li { font-size: 14px; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ol, ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--hover);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .prompt-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .prompt-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    button.copy-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+    }
+    button.copy-btn:hover { background: var(--accent-hover); }
+    button.copy-btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer { text-align: center; padding: 16px 24px 32px; font-size: 12px; color: var(--subtle); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Progressive Context Workshop</span>
+      <span class="pill pill-neutral">Unofficial Workshop</span>
+    </div>
+    <nav class="guide-nav" aria-label="Offline workshop publications">
+      <a href="./workshop-guide-PUB.html">Workshop Guide</a>
+      <a href="./lab-01-PUB.html" aria-current="page">Lab 1: Harness Explorer</a>
+      <a href="./lab-02-PUB.html">Lab 2: Spec Tree Canvas</a>
+      <a href="./lab-03-PUB.html">Lab 3: Plan Runner Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="meta-strip">
+        <span class="pill pill-info">type: publication</span>
+        <span class="pill pill-neutral">authority: descriptive</span>
+        <span class="pill pill-ok">status: active</span>
+        <span class="pill pill-ok">55 Minutes &middot; Pre-Baked Plan</span>
+      </div>
+      <h1>Lab 1: The Antigravity Harness &amp; Ecosystem</h1>
+      <p>
+        In Chapter 1, you examine how Google Antigravity operates as an execution harness—combining runtime modes
+        (CLI vs. 2.0), reasoning vs. mechanical execution model profiles, metadata-only Model Context Protocol (MCP)
+        tool discovery, three-tier skill placement, and grounded context loading—then execute the pre-baked plan for
+        <code>Harness &amp; Tooling Explorer</code>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Step-by-Step Walk-Through</h2>
+      <ol>
+        <li>
+          <strong>Inspect the Ghosted Starter Seam:</strong> Open <code>http://localhost:3000</code> and select
+          <strong>Harness &amp; Tooling Explorer</strong> in the left sidebar. Notice the un-dimmed orientation banner
+          pointing to <code>docs/specs/active/harness-explorer-SPEC.md</code> and
+          <code>docs/plans/active/harness-explorer-PLAN.md</code> above the dimmed starter wireframe.
+        </li>
+        <li>
+          <strong>Review Pre-Supplied Typed Data:</strong> Inspect <code>MODULE_1_HARNESS_DATA</code> in
+          <code>lib/curriculum.ts</code> and its contract in <code>docs/knowledge/workshop-curriculum-KNOWLEDGE.md</code>.
+          Notice how every MCP server guarantees <code>returnsMetadataOnly: true</code> and every empty-prompt
+          anti-pattern names the exact missing context layers.
+        </li>
+        <li>
+          <strong>Inspect the Thin Spec &amp; Pre-Baked Plan:</strong> Open
+          <code>docs/specs/active/harness-explorer-SPEC.md</code> and
+          <code>docs/plans/active/harness-explorer-PLAN.md</code> in your IDE. Observe how the Spec cites
+          <code>DESIGN.md</code> and <code>workshop-curriculum-KNOWLEDGE.md</code> instead of duplicating color hexes or JSON payloads.
+        </li>
+        <li>
+          <strong>Execute with Google Antigravity:</strong> Copy the execution prompt below into Google Antigravity so
+          it implements the interactive view strictly inside <code>app/components/harness-explorer/</code> and flips
+          Chapter 1's readiness status in <code>lib/curriculum.ts</code>.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Copyable Google Antigravity Prompts</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-bar">
+          <strong>1. Pre-Execution Seam &amp; Context Check</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab1-prompt-1">Copy Prompt</button>
+        </div>
+        <pre id="lab1-prompt-1">Follow the progressive-disclosure reading order in AGENTS.md, then read docs/specs/active/harness-explorer-SPEC.md and docs/plans/active/harness-explorer-PLAN.md. Summarize each numbered step, list the exact files it will create or modify, and confirm that neither spec-tree-canvas/ nor plan-runner-studio/ will be touched.</pre>
+      </div>
+
+      <div class="prompt-box" style="margin-top:18px;">
+        <div class="prompt-bar">
+          <strong>2. Execute Lab 1 Pre-Baked Plan End to End</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab1-prompt-2">Copy Prompt</button>
+        </div>
+        <pre id="lab1-prompt-2">Execute all steps in docs/plans/active/harness-explorer-PLAN.md in order, adhering to docs/design/active/workshop-companion-design-system-DESIGN.md and importing MODULE_1_HARNESS_DATA from @/lib. Update Chapter 1 status to "ready" in lib/curriculum.ts once interactive controls are wired, then run npm run typecheck and npm run build until both exit 0.</pre>
+      </div>
+      <div id="copy-status" aria-live="polite" style="font-size:12px;color:var(--ok-fg);min-height:18px;margin-top:8px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Verification Checklist</h2>
+      <ul>
+        <li><code>npm run typecheck</code> exits with code <code>0</code> (zero <code>any</code> types, strict props).</li>
+        <li><code>npm run build</code> completes static Next.js bundling with zero errors.</li>
+        <li>Header badge updates to <code>1 / 3 Labs Built</code> and <strong>Harness &amp; Tooling Explorer</strong> switches from <code>Preview</code> to <code>Ready</code>.</li>
+        <li><code>git status</code> shows changes confined to <code>app/components/harness-explorer/</code> and the status flag in <code>lib/curriculum.ts</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Unofficial open-source Progressive Context Workshop &middot; <a href="./lab-02-PUB.html" style="color:var(--accent);">Continue to Lab 2 &rarr;</a>
+  </footer>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById("copy-status");
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-copy-target");
+          var target = id ? document.getElementById(id) : null;
+          if (!target) return;
+          var text = target.textContent || "";
+          var original = btn.textContent;
+          function done() {
+            btn.textContent = "Copied!";
+            if (statusEl) statusEl.textContent = "Copied Lab 1 prompt to clipboard.";
+            setTimeout(function () { btn.textContent = original; }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+          } else {
+            fallbackCopy(text);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

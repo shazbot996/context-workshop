@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="doc:type" content="publication" />
+  <meta name="doc:title" content="Lab 3 Guide — Plan Runner &amp; Diff-Gate Studio" />
+  <meta name="doc:authority" content="descriptive" />
+  <meta name="doc:status" content="active" />
+  <meta name="doc:describes" content="AGENTS.md, docs/context/**, docs/knowledge/workshop-curriculum-KNOWLEDGE.md, lib/**, app/components/plan-runner-studio/**" />
+  <title>Lab 3 Guide — Plan Runner &amp; Diff-Gate Studio</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --hover: #f1f3f4;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --subtle: #80868b;
+      --accent: #1a73e8;
+      --accent-hover: #1557b0;
+      --accent-tint: #e8f0fe;
+      --ok-fg: #137333;
+      --ok-bg: #e6f4ea;
+      --warn-fg: #b06000;
+      --warn-bg: #fef7e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .pill { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; }
+    .pill-neutral { background: var(--hover); color: var(--muted); }
+    .pill-info { background: var(--accent-tint); color: var(--accent); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    nav.guide-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav.guide-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+    nav.guide-nav a:hover { background: var(--hover); color: var(--text); }
+    nav.guide-nav a[aria-current="page"] { background: var(--accent-tint); color: var(--accent); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+    h1 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+    p, li { font-size: 14px; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ol, ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--hover);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .prompt-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .prompt-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    button.copy-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+    }
+    button.copy-btn:hover { background: var(--accent-hover); }
+    button.copy-btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer { text-align: center; padding: 16px 24px 32px; font-size: 12px; color: var(--subtle); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Progressive Context Workshop</span>
+      <span class="pill pill-neutral">Unofficial Workshop</span>
+    </div>
+    <nav class="guide-nav" aria-label="Offline workshop publications">
+      <a href="./workshop-guide-PUB.html">Workshop Guide</a>
+      <a href="./lab-01-PUB.html">Lab 1: Harness Explorer</a>
+      <a href="./lab-02-PUB.html">Lab 2: Spec Tree Canvas</a>
+      <a href="./lab-03-PUB.html" aria-current="page">Lab 3: Plan Runner Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="meta-strip">
+        <span class="pill pill-info">type: publication</span>
+        <span class="pill pill-neutral">authority: descriptive</span>
+        <span class="pill pill-ok">status: active</span>
+        <span class="pill pill-info">65 Minutes &middot; Student-Authored Plan</span>
+      </div>
+      <h1>Lab 3: Plan-Driven Execution &amp; The Ephemeral Code Layer</h1>
+      <p>
+        In Chapters 1 and 2, you executed pre-baked plans. In Chapter 3, you take full control of the planning loop:
+        prompting Google Antigravity (using a deep-reasoning model profile) to synthesize a new
+        <strong>Atomic Execution Plan</strong> from the thin specification for <code>Plan Runner &amp; Diff-Gate Studio</code>,
+        critiquing its file seams at a human diff gate, and executing the verified plan to complete all three workshop views.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Step-by-Step Walk-Through</h2>
+      <ol>
+        <li>
+          <strong>Read the Thin Lab 3 Spec:</strong> Open <code>docs/specs/active/plan-runner-studio-SPEC.md</code>
+          and confirm that <code>docs/plans/active/plan-runner-studio-PLAN.md</code> does not exist yet (as designed in
+          <code>ADR 0002</code>).
+        </li>
+        <li>
+          <strong>Phase 1 — Synthesize the Plan (No App Edits Yet):</strong> Use Prompt 1 below with a deep-reasoning
+          model profile in Google Antigravity to generate <code>docs/plans/active/plan-runner-studio-PLAN.md</code>
+          complete with YAML frontmatter (<code>type: plan</code>, <code>authority: prescriptive</code>,
+          <code>status: active</code>, <code>parent: docs/specs/active/plan-runner-studio-SPEC.md</code>), a delta table,
+          3–5 numbered steps, explicit <code>Files</code> seams, and testable <code>Done when</code> criteria.
+        </li>
+        <li>
+          <strong>Phase 2 — Human Diff-Gate Review:</strong> Inspect the generated plan in your IDE and run Prompt 2 to
+          verify zero scope creep before allowing any code mutation.
+        </li>
+        <li>
+          <strong>Phase 3 — Execute &amp; Verify Compilation:</strong> Run Prompt 3 to build the interactive
+          <code>Plan Runner &amp; Diff-Gate Studio</code> inside <code>app/components/plan-runner-studio/</code>,
+          flip Chapter 3 to <code>"ready"</code> in <code>lib/curriculum.ts</code>, and verify with
+          <code>npm run typecheck</code> and <code>npm run build</code>.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Copyable Google Antigravity Prompts</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-bar">
+          <strong>Phase 1 — Generate Atomic Execution Plan Only</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab3-prompt-1">Copy Prompt</button>
+        </div>
+        <pre id="lab3-prompt-1">Follow the progressive-disclosure reading order in AGENTS.md, then read docs/specs/active/plan-runner-studio-SPEC.md. Do not edit any files under app/ or lib/ yet. Author a complete implementation plan at docs/plans/active/plan-runner-studio-PLAN.md with valid YAML frontmatter (type: plan, title, authority: prescriptive, status: active, parent: docs/specs/active/plan-runner-studio-SPEC.md), a 0. The delta table, 3–5 numbered steps with explicit Files restricted to app/components/plan-runner-studio/ (and the Chapter 3 status flag in lib/curriculum.ts), and observable Done-when conditions.</pre>
+      </div>
+
+      <div class="prompt-box" style="margin-top:18px;">
+        <div class="prompt-bar">
+          <strong>Phase 2 — Diff-Gate Audit of Generated Plan</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab3-prompt-2">Copy Prompt</button>
+        </div>
+        <pre id="lab3-prompt-2">Audit docs/plans/active/plan-runner-studio-PLAN.md against docs/context/CONSTRAINTS.md, docs/design/active/workshop-companion-design-system-DESIGN.md, and MODULE_3_PLAN_RUNNER_DATA in lib/curriculum.ts. Confirm that no step modifies harness-explorer/, spec-tree-canvas/, package.json, or historical ADRs, and revise the plan if any boundary leaks.</pre>
+      </div>
+
+      <div class="prompt-box" style="margin-top:18px;">
+        <div class="prompt-bar">
+          <strong>Phase 3 — Execute Approved Plan &amp; Run Build Gates</strong>
+          <button type="button" class="copy-btn" data-copy-target="lab3-prompt-3">Copy Prompt</button>
+        </div>
+        <pre id="lab3-prompt-3">Execute all numbered steps in docs/plans/active/plan-runner-studio-PLAN.md end to end. Set SYLLABUS_MODULES[2].status to "ready" in lib/curriculum.ts once the interactive Plan Runner, side-by-side diff gate inspector, ephemeral lifecycle strip, and prompt templates are complete. Run npm run typecheck and npm run build and resolve any errors until both exit with code 0.</pre>
+      </div>
+      <div id="copy-status" aria-live="polite" style="font-size:12px;color:var(--ok-fg);min-height:18px;margin-top:8px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Final Workshop Completion Checklist</h2>
+      <ul>
+        <li><code>docs/plans/active/plan-runner-studio-PLAN.md</code> exists with valid YAML frontmatter and atomic steps.</li>
+        <li><code>npm run typecheck</code> and <code>npm run build</code> exit with code <code>0</code>.</li>
+        <li>Top header badge turns green: <code>3 / 3 Labs Built</code>, and all three sidebar tabs show <code>Ready</code>.</li>
+        <li>Your local <code>http://localhost:3000</code> console matches the full three-chapter Progressive Context Workshop companion!</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Unofficial open-source Progressive Context Workshop &middot; <a href="./workshop-guide-PUB.html" style="color:var(--accent);">&larr; Back to Master Workshop Guide</a>
+  </footer>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById("copy-status");
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-copy-target");
+          var target = id ? document.getElementById(id) : null;
+          if (!target) return;
+          var text = target.textContent || "";
+          var original = btn.textContent;
+          function done() {
+            btn.textContent = "Copied!";
+            if (statusEl) statusEl.textContent = "Copied Lab 3 prompt to clipboard.";
+            setTimeout(function () { btn.textContent = original; }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+          } else {
+            fallbackCopy(text);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

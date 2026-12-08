@@ -38,6 +38,21 @@ provenance:
   - run: schiele/0022
     at: 2026-12-07T15:43:49.325Z
     mode: revise
+  - written: charles-schiele/apply-workshop-foundation-plan
+    at: 2026-12-07T16:01:00Z
+    mode: apply
+steps:
+  total: 7
+  completed: [1, 2, 3, 4, 5, 6, 7]
+  current: null
+  status:
+    1: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T15:48:22Z" }
+    2: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T15:50:33Z" }
+    3: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T15:52:00Z" }
+    4: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T15:54:32Z" }
+    5: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T15:56:01Z" }
+    6: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T15:57:31Z" }
+    7: { state: "completed", written: "charles-schiele/apply-workshop-foundation-plan", at: "2026-12-07T16:00:22Z" }
 ---
 
 # Workshop Foundation — Implementation Plan
